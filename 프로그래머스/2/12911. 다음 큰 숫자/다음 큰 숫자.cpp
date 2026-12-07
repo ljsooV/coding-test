@@ -1,37 +1,42 @@
 #include <string>
 #include <vector>
 #include <iostream>
+#include <algorithm>
 
 using namespace std;
 
-int binary(int n)
+string to_binary(int n)
 {
-    int countOne = 0;
-    while (n != 0)
+    if(n == 0)
+        return "0";
+
+    string s;
+    while(n != 0)
     {
-        if (n % 2 == 1)
-        {
-            countOne++;
-        }
+        s += '0' + n % 2;
         n /= 2;
     }
-    
-    return countOne;
+
+    reverse(s.begin(), s.end());
+
+    return s;
 }
 
 int solution(int n) {
     int answer = 0;
     
-    answer = n + 1;
-    while(1)
+    for(size_t i = n + 1; i <= 1000000; i++)
     {
-        if (binary(n) == binary(answer))
+        string a = to_binary(n);
+        string b = to_binary(i);
+
+        if (count(a.begin(), a.end(), '1') == count(b.begin(), b.end(), '1'))
         {
-            return answer;
+            answer = i;
+            
+            break;
         }
-        answer++;
     }
-    
     
     return answer;
 }
