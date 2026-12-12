@@ -1,33 +1,50 @@
 #include <string>
 #include <vector>
-#include <queue>
+#include <iostream>
 
 using namespace std;
 
 int solution(int n) {
     int answer = 0;
-    int sum = 0;
-    queue<int> q;
     
-    for (int i = 1; i <= n; i++)
+    for(int i = 1; i <= n; i++)
     {
-        sum+= i;
-        q.push(i);
-        
-        if(sum > n) 
+        if(n % i == 0 || (n % i) / float(i) == 0.5)
         {
-            while(sum > n) 
+            int sum = 0;
+            
+            int average = n / i;
+            
+            if(i % 2 == 0)
             {
-                sum -= q.front();
-                q.pop();
+                for(int j = average - i / 2 + 1; j <= average + i / 2; j++)
+                {
+                    if (j <= 0)
+                    {
+                        break;
+                    }
+                    
+                    sum += j;
+                }
             }
-        }
-
-        if(sum == n) 
-        {
-            answer++;
-            sum -= q.front();
-            q.pop();
+            else
+            {
+                for(int j = average - i / 2; j <= average + i / 2; j++)
+                {
+                    if (j <= 0)
+                    {
+                        break;
+                    }
+                    
+                    sum += j;
+                }
+            }
+            
+            if(sum == n)
+            {            
+                cout << i << endl;
+                answer++;
+            }
         }
     }
     
