@@ -2,7 +2,6 @@
 #include <vector>
 #include <algorithm>
 #include <map>
-#include <iostream>
 
 using namespace std;
 
@@ -58,11 +57,8 @@ vector<int> solution(vector<string> genres, vector<int> plays) {
             {
                 break;
             }
-            
-            cout << p_cnt[i].num << endl;
-            
+  
             answer.push_back(p_cnt[i].num);
-            //cnt[p_cnt[i].num] = p_cnt[i].play; 
         }
     }
     
